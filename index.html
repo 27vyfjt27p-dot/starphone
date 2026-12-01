@@ -832,17 +832,142 @@ body.dark .product-card > .controls-container {
 </style>
 </head>
 <body class="pb-40">
-    <div id="update-announcement" class="fixed top-24 inset-x-4 z-[5000] transform -translate-y-32 opacity-0 transition-all duration-700 pointer-events-none">
-        <div class="max-w-md mx-auto bg-white/80 backdrop-blur-xl border border-white/20 p-4 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 pointer-events-auto">
-            <div class="flex items-center gap-3">
-                <div class="flex-shrink-0 w-10 h-10 bg-slate-900 rounded-2xl flex items-center justify-center text-blue-400">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                    </svg>
+    
+    <style>
+        #update-announcement {
+            top: 90px;
+        }
+
+        #announcement-panel {
+            max-width: 520px;
+            max-height: calc(100vh - 110px);
+            max-height: calc(100dvh - 110px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #update-announcement.has-image #announcement-panel {
+            max-width: 900px;
+        }
+
+        #announcement-content {
+            overflow-y: auto;
+            min-height: 0;
+            overscroll-behavior: contain;
+        }
+
+        #announcement-text {
+            min-width: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        #announcement-gallery:empty {
+            display: none;
+        }
+
+        #announcement-gallery img {
+            display: block;
+            width: 100% !important;
+            height: auto !important;
+            max-width: 100% !important;
+            max-height: 65vh;
+            object-fit: contain;
+            border-radius: 12px;
+            cursor: zoom-in;
+            margin-bottom: 10px;
+        }
+
+        @media (min-width: 768px) {
+            #update-announcement.has-image #announcement-content {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 20px;
+                align-items: start;
+            }
+        }
+
+        @media (max-width: 767px) {
+    #update-announcement {
+        top: 75px;
+        left: 10px !important;
+        right: auto !important;
+        width: calc(100vw - 20px) !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    #update-announcement #announcement-panel {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        max-height: calc(100vh - 95px);
+        max-height: calc(100dvh - 95px);
+    }
+
+    #announcement-content {
+        width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    #announcement-gallery {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    #announcement-gallery img {
+        max-height: none;
+    }
+
+    #announcement-text {
+        font-size: 13px;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+}
+    </style>
+
+    <div id="update-announcement"
+         class="fixed inset-x-4 z-[5000] transform -translate-y-32 opacity-0 transition-all duration-700 pointer-events-none"
+         style="display:none;">
+
+        <div id="announcement-panel"
+        class="mx-auto bg-white/80 backdrop-blur-xl border border-white/20 p-4 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] pointer-events-auto">
+
+            <div class="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-slate-100 flex-shrink-0">
+
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-slate-900 rounded-2xl flex items-center justify-center text-white">
+                        📢
+                    </div>
+
+                    <div>
+                        <div class="text-sm font-black text-slate-900">
+                            STARPHONE
+                        </div>
+                        <div class="text-xs text-slate-500">
+                            Avisos y novedades
+                        </div>
+                    </div>
                 </div>
-                <h4 id="announcement-text" class="text-[14px] font-black uppercase tracking-wider text-slate-900">CATALOGO ACTUALIZADO</h4>
+
+                <button onclick="hideAnnouncement()"
+                        class="w-8 h-8 flex-shrink-0 flex items-center justify-center bg-slate-100 hover:bg-slate-200 rounded-full text-slate-600">
+                    ✕
+                </button>
             </div>
-            <button onclick="hideAnnouncement()" class="w-8 h-8 flex items-center justify-center bg-slate-100 hover:bg-white rounded-full text-slate-400 hover:text-slate-900 transition-all">✕</button>
+
+            <div id="announcement-content">
+                <div id="announcement-gallery"></div>
+                <div id="announcement-text" class="text-[14px] font-semibold tracking-normal text-slate-900"></div>
+            </div>
+
         </div>
     </div>
 
@@ -854,8 +979,8 @@ body.dark .product-card > .controls-container {
                      class="h-8 w-auto object-contain rounded-lg">
             </div>
 
-            <div class="flex-1 flex items-center gap-2">
-                <input type="text" id="search" oninput="handleKeywordInput()" placeholder="Busca..." class="w-full px-4 py-2.5 bg-slate-100 rounded-2xl outline-none text-sm border-none">
+            <div class="flex-1 min-w-0 flex items-center gap-2">
+                <input type="text" id="search" oninput="handleKeywordInput()" placeholder="Busca..." class="w-full min-w-0 px-4 py-2.5 bg-slate-100 rounded-2xl outline-none text-sm border-none">
             </div>
 
             <button id="filter-btn" onclick="vibrate(); toggleMenu()" class="p-2.5 bg-slate-900 text-white rounded-xl shadow-lg active:scale-90 transition-all duration-300">
@@ -3270,6 +3395,7 @@ html += `
             document.getElementById('filter-content').innerHTML = html || "<p class='text-slate-400 text-xs font-bold uppercase'>No hay filtros disponibles</p>";
         }
         init(); // 网页初始化，这行保留
+
 // 读取 notice.txt
 fetch('notice.txt?v=' + new Date().getTime())
     .then(response => {
@@ -3277,25 +3403,61 @@ fetch('notice.txt?v=' + new Date().getTime())
         return response.text();
     })
     .then(text => {
-        if (text && text.trim() !== "") {
-            const announcement = document.getElementById('update-announcement');
-            const textEl = document.getElementById('announcement-text');
-            
-            if (textEl) {
-                textEl.innerHTML = text.replace(/\n/g, '<br>');
+        if (!text || !text.trim()) return;
+
+        const announcement = document.getElementById('update-announcement');
+        const textEl = document.getElementById('announcement-text');
+        const gallery = document.getElementById('announcement-gallery');
+
+        if (!announcement || !textEl || !gallery) return;
+
+        textEl.innerHTML = text.replace(/\r?\n/g, '<br>');
+        gallery.innerHTML = '';
+
+        const images = Array.from(textEl.querySelectorAll('img'));
+        const hasImages = images.length > 0;
+
+        announcement.classList.toggle('has-image', hasImages);
+
+        images.forEach(img => {
+            const parentLink = img.closest('a');
+            const imageUrl = img.src;
+
+            gallery.appendChild(img);
+
+            if (parentLink && !parentLink.textContent.trim() && !parentLink.children.length) {
+                parentLink.remove();
             }
-            announcement.style.display = '';            
-            announcement.classList.remove('-translate-y-32', 'opacity-0', 'pointer-events-none');
-            announcement.classList.add('translate-y-0', 'opacity-100');
-            
-            
-            // ⭐ 8秒后自动关闭 - 放在这里！
-            setTimeout(() => {
-                announcement.classList.remove('translate-y-0', 'opacity-100');
-                announcement.classList.add('-translate-y-32', 'opacity-0', 'pointer-events-none');
-                setTimeout(() => { announcement.style.display = 'none'; }, 700);
-            }, 8000);
-        }
+
+            img.addEventListener('click', () => {
+                window.open(imageUrl, '_blank', 'noopener,noreferrer');
+            });
+        });
+
+        textEl.innerHTML = textEl.innerHTML
+            .replace(/^(?:<br\s*\/?>|\s)+/gi, '')
+            .replace(/(?:<br\s*\/?>|\s)+$/gi, '')
+            .replace(/(?:<br\s*\/?>\s*){3,}/gi, '<br><br>');
+
+        announcement.style.display = '';
+
+        announcement.classList.remove(
+            '-translate-y-32',
+            'opacity-0',
+            'pointer-events-none'
+        );
+
+        announcement.classList.add(
+            'translate-y-0',
+            'opacity-100'
+        );
+
+        // 有图片显示15秒，纯文字显示8秒
+        const duration = hasImages ? 15000 : 8000;
+
+        setTimeout(() => {
+            hideAnnouncement();
+        }, duration);
     })
     .catch(() => {
         console.log("📭 无通告");
