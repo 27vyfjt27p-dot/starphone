@@ -12,16 +12,10 @@
     "file": "Con pedido abono traer. products.json"
   },
   {
-    "key": "los productos llegarán en diciembre",
-    "label": "LOS PRODUCTOS LLEGARÁN EN DICIEMBRE",
-    "desc": "Los productos llegarán en diciembre",
-    "file": "Los productos llegarán en diciembre.json"
-  },
-  {
-    "key": "los productos llegarán en diciembre2",
-    "label": "LOS PRODUCTOS LLEGARÁN EN DICIEMBRE2",
-    "desc": "Los productos llegarán en diciembre2",
-    "file": "Los productos llegarán en diciembre2.json"
+    "key": "contenedores 2ª semana de diciembre.",
+    "label": "CONTENEDORES 2ª SEMANA DE DICIEMBRE.",
+    "desc": "Contenedores 2ª semana de diciembre.",
+    "file": "Contenedores 2ª semana de diciembre..json"
   },
   {
     "key": "oferta",
