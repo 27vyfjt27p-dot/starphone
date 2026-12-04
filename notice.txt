@@ -6,6 +6,7 @@ Del 1 al 31 de diciembre.
 Hasta un 15% de descuento en productos seleccionados Xiaomi y HUAWEI.
 
 <img src="notice_images/navidad2026.jpg" style="width:100%;max-width:500px;height:auto;border-radius:8px;" onerror="this.remove()">
+<img src="notice_images/2navidad2026.jpg" style="width:100%;max-width:500px;height:auto;border-radius:8px;" onerror="this.remove()">
 
 🚚 Próximas llegadas:
 Llegarán contenedores durante la segunda semana de diciembre.
