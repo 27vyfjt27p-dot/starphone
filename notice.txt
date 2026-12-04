@@ -1,12 +1,10 @@
 📦 STARPHONE – Catálogo actualizado
 📅 Fecha: 4 de diciembre de 2026
 
-🎄 ¡PROMOCIÓN NAVIDEÑA 2026!
-Del 1 al 31 de diciembre.
-Hasta un 15% de descuento en productos seleccionados Xiaomi y HUAWEI.
+<div id="notice-promo-caption"></div>
 
-<img src="notice_images/navidad2026.jpg" style="width:100%;max-width:500px;height:auto;border-radius:8px;" onerror="this.remove()">
-<img src="notice_images/2navidad2026.jpg" style="width:100%;max-width:500px;height:auto;border-radius:8px;" onerror="this.remove()">
+<img src="notice_images/navidad2026.jpg" alt="Promoción navideña Xiaomi y HUAWEI" data-caption="🎄 ¡PROMOCIÓN NAVIDEÑA 2026!&#10;Del 1 al 31 de diciembre.&#10;Hasta un 15% de descuento en productos seleccionados Xiaomi y HUAWEI.">
+<img src="notice_images/2navidad2026.jpg" alt="Promoción navideña QCY y Tronsmart" data-caption="🎄 ¡PROMOCIÓN NAVIDEÑA QCY Y TRONSMART!&#10;Precios especiales en los modelos de la imagen.&#10;Consulta colores y disponibilidad.">
 
 🚚 Próximas llegadas:
 Llegarán contenedores durante la segunda semana de diciembre.

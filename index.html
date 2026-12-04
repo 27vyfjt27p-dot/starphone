@@ -3671,6 +3671,174 @@ html += `
         }
         init(); // 网页初始化，这行保留
 
+// 公告轮播：替换原「读取 notice.txt」代码，不要放在 script 标签外
+(() => {
+    const noticeStyles = document.createElement('style');
+    noticeStyles.textContent = `
+/* STARPHONE: announcement carousel only */
+#announcement-gallery .notice-frame {
+    position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: min(56vh, 440px);
+    background: #f1f5f9; border-radius: 12px; overflow: hidden; touch-action: pan-y;
+}
+#announcement-gallery .notice-slide {
+    width: 100%; height: 100%; display: block; padding: 0; border: 0;
+    background: transparent; cursor: zoom-in;
+}
+#announcement-gallery .notice-slide[hidden] { display: none; }
+#announcement-gallery .notice-slide img {
+    width: 100% !important; height: 100% !important; max-height: none;
+    object-fit: contain; border-radius: 0; margin: 0;
+}
+.notice-navigation {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap;
+    gap: 5px; margin-top: 8px; margin-bottom: 8px; font-size: 13px;
+}
+.notice-navigation button {
+    min-width: 34px; min-height: 36px; padding: 0 8px;
+    border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a;
+    background: #fff; font-weight: 700; cursor: pointer;
+}
+.notice-navigation button:hover { background: #e2e8f0; }
+.notice-navigation button[aria-current="true"] { background: #0f172a; color: #fff; border-color: #0f172a; }
+.notice-navigation button:focus-visible, #announcement-gallery .notice-slide:focus-visible {
+    outline: 2px solid #2563eb; outline-offset: -2px;
+}
+#notice-promo-caption { white-space: pre-line; }
+@media (max-width: 767px) {
+    #announcement-gallery .notice-frame { max-height: 54vh; max-height: 54dvh; }
+    .notice-navigation button { min-width: 40px; min-height: 40px; }
+}
+`;
+    document.head.append(noticeStyles);
+
+    // 保留原来的关闭和更新提示逻辑，只在双图展示期间管理轮播计时。
+    const hideOriginal = hideAnnouncement;
+    hideAnnouncement = function(dateToSave) {
+        const panel = document.getElementById('update-announcement');
+        panel?.stopNoticeCarousel?.();
+        return hideOriginal(dateToSave);
+    };
+    const showOriginal = showAnnouncement;
+    showAnnouncement = function(newDate) {
+        const panel = document.getElementById('update-announcement');
+        if (panel?.dataset.noticeCarousel === 'true') {
+            if (newDate) localStorage.setItem('starphone_products_modified', newDate);
+            return;
+        }
+        return showOriginal(newDate);
+    };
+
+// STARPHONE: announcement images (existing single-image mode is retained).
+function startNoticeCarousel(announcement, gallery, images, caption) {
+    const frame = document.createElement('div');
+    frame.className = 'notice-frame';
+    const nav = document.createElement('div');
+    nav.className = 'notice-navigation';
+    nav.setAttribute('role', 'group');
+    nav.setAttribute('aria-label', 'Cambiar promoción');
+    gallery.replaceChildren(frame, nav);
+    announcement.dataset.noticeCarousel = 'true';
+    let current = 0, timer = 0, touch = null, ignoreZoomUntil = 0;
+    let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const slides = [];
+    const pages = [];
+    const button = (label, content, action) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = content;
+        btn.setAttribute('aria-label', label);
+        btn.addEventListener('click', action);
+        return btn;
+    };
+    const schedule = () => {
+        clearTimeout(timer);
+        if (!paused && !document.hidden && slides.length > 1) {
+            timer = setTimeout(() => select(current + 1), 9000);
+        }
+    };
+    const select = (index) => {
+        if (!slides.length) return;
+        current = (index + slides.length) % slides.length;
+        slides.forEach((item, i) => { item.slide.hidden = i !== current; });
+        pages.forEach((page, i) => { page.setAttribute('aria-current', String(i === current)); });
+        if (caption) {
+            caption.textContent = slides[current].caption;
+            caption.hidden = !slides[current].caption;
+        }
+        schedule();
+    };
+    const manual = (index) => { paused = true; syncPlay(); select(index); };
+    const prev = button('Promoción anterior', '‹', () => manual(current - 1));
+    const next = button('Promoción siguiente', '›', () => manual(current + 1));
+    const play = button('Pausar cambio automático', 'Pausar', () => {
+        paused = !paused; syncPlay(); schedule();
+    });
+    const syncPlay = () => {
+        play.textContent = paused ? 'Reproducir' : 'Pausar';
+        play.setAttribute('aria-label', paused ? 'Activar cambio automático' : 'Pausar cambio automático');
+    };
+    nav.append(prev);
+    images.forEach((img, i) => {
+        const page = button('Mostrar promoción ' + (i + 1), String(i + 1), () => manual(slides.findIndex(item => item.img === img)));
+        const name = img.alt || 'Promoción ' + (i + 1);
+        const slide = button('Ampliar: ' + name, '', () => {
+            if (Date.now() < ignoreZoomUntil) return;
+            paused = true; syncPlay(); schedule();
+            window.open(img.src, '_blank', 'noopener,noreferrer');
+        });
+        slide.className = 'notice-slide';
+        slide.hidden = true;
+        img.removeAttribute('onerror');
+        slide.append(img);
+        frame.append(slide);
+        slides.push({slide, img, caption: img.dataset.caption || ''});
+        pages.push(page);
+        nav.append(page);
+        const removeFailed = () => {
+            const at = slides.findIndex(item => item.img === img);
+            if (at < 0) return;
+            slide.remove(); page.remove();
+            slides.splice(at, 1); pages.splice(at, 1);
+            nav.hidden = slides.length < 2;
+            nav.style.display = slides.length < 2 ? 'none' : '';
+            if (!slides.length) {
+                gallery.replaceChildren();
+                announcement.classList.remove('has-image');
+                if (caption) caption.hidden = true;
+                clearTimeout(timer);
+            } else {
+                select(Math.min(at < current ? current - 1 : current, slides.length - 1));
+            }
+        };
+        img.addEventListener('error', removeFailed, {once: true});
+        if (img.complete && !img.naturalWidth) queueMicrotask(removeFailed);
+    });
+    nav.append(next, play);
+    frame.addEventListener('touchstart', event => {
+        const finger = event.touches[0];
+        touch = {x: finger.clientX, y: finger.clientY};
+    }, {passive: true});
+    frame.addEventListener('touchend', event => {
+        if (!touch) return;
+        const finger = event.changedTouches[0];
+        const dx = finger.clientX - touch.x, dy = finger.clientY - touch.y;
+        touch = null;
+        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+            ignoreZoomUntil = Date.now() + 400;
+            manual(current + (dx < 0 ? 1 : -1));
+        }
+    }, {passive: true});
+    frame.addEventListener('touchcancel', () => { touch = null; }, {passive: true});
+    document.addEventListener('visibilitychange', schedule);
+    announcement.stopNoticeCarousel = () => {
+        clearTimeout(timer);
+        document.removeEventListener('visibilitychange', schedule);
+        delete announcement.dataset.noticeCarousel;
+    };
+    syncPlay();
+    select(0);
+}
+
 // 读取 notice.txt
 fetch('notice.txt?v=' + new Date().getTime())
     .then(response => {
@@ -3698,15 +3866,17 @@ fetch('notice.txt?v=' + new Date().getTime())
             const parentLink = img.closest('a');
             const imageUrl = img.src;
 
-            gallery.appendChild(img);
+            img.remove();
 
             if (parentLink && !parentLink.textContent.trim() && !parentLink.children.length) {
                 parentLink.remove();
             }
 
-            img.addEventListener('click', () => {
-                window.open(imageUrl, '_blank', 'noopener,noreferrer');
-            });
+            if (images.length === 1) {
+                img.addEventListener('click', () => {
+                    window.open(imageUrl, '_blank', 'noopener,noreferrer');
+                });
+            }
         });
 
         textEl.innerHTML = textEl.innerHTML
@@ -3714,6 +3884,16 @@ fetch('notice.txt?v=' + new Date().getTime())
             .replace(/(?:<br\s*\/?>|\s)+$/gi, '')
             .replace(/(?:<br\s*\/?>\s*){3,}/gi, '<br><br>');
 
+        clearTimeout(announcementTimer);
+        const caption = textEl.querySelector('#notice-promo-caption');
+        if (images.length > 1) {
+            startNoticeCarousel(announcement, gallery, images, caption);
+        } else {
+            gallery.append(...images);
+            if (caption && images[0]?.dataset.caption) {
+                caption.textContent = images[0].dataset.caption;
+            }
+        }
         announcement.style.display = '';
 
         announcement.classList.remove(
@@ -3727,16 +3907,13 @@ fetch('notice.txt?v=' + new Date().getTime())
             'opacity-100'
         );
 
-        // 有图片显示15秒，纯文字显示8秒
-        const duration = hasImages ? 15000 : 8000;
-
-        setTimeout(() => {
-            hideAnnouncement();
-        }, duration);
+        // Multiple posters stay open until closed; one poster / plain text keep the original timing.
+        if (images.length < 2) announcementTimer = setTimeout(hideAnnouncement, hasImages ? 15000 : 8000);
     })
     .catch(() => {
         console.log("📭 无通告");
     });
+})();
         // ==========================================
 // 品牌轮播 - 拖拽 + 自动滚动（需求完整版）
 // ==========================================
