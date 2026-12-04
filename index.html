@@ -3767,7 +3767,7 @@ function startNoticeCarousel(announcement, gallery, images, caption) {
         }
         schedule();
     };
-    const manual = (index) => { paused = true; syncPlay(); select(index); };
+    const manual = (index) => select(index);
     const prev = button('Promoción anterior', '‹', () => manual(current - 1));
     const next = button('Promoción siguiente', '›', () => manual(current + 1));
     const play = button('Pausar cambio automático', 'Pausar', () => {
@@ -3783,7 +3783,6 @@ function startNoticeCarousel(announcement, gallery, images, caption) {
         const name = img.alt || 'Promoción ' + (i + 1);
         const slide = button('Ampliar: ' + name, '', () => {
             if (Date.now() < ignoreZoomUntil) return;
-            paused = true; syncPlay(); schedule();
             window.open(img.src, '_blank', 'noopener,noreferrer');
         });
         slide.className = 'notice-slide';
@@ -3813,7 +3812,7 @@ function startNoticeCarousel(announcement, gallery, images, caption) {
         img.addEventListener('error', removeFailed, {once: true});
         if (img.complete && !img.naturalWidth) queueMicrotask(removeFailed);
     });
-    nav.append(next, play);
+    nav.append(next);
     frame.addEventListener('touchstart', event => {
         const finger = event.touches[0];
         touch = {x: finger.clientX, y: finger.clientY};
@@ -3908,7 +3907,7 @@ fetch('notice.txt?v=' + new Date().getTime())
         );
 
         // Multiple posters stay open until closed; one poster / plain text keep the original timing.
-        if (images.length < 2) announcementTimer = setTimeout(hideAnnouncement, hasImages ? 15000 : 8000);
+        announcementTimer = setTimeout(hideAnnouncement, images.length >= 2 ? 30000 : hasImages ? 15000 : 8000);
     })
     .catch(() => {
         console.log("📭 无通告");
