@@ -89,32 +89,10 @@
   },
   {
     "MARCA": "XIAOMI",
-    "PRODUCTO": "Xiaomi Electric Scooter 6 Pro GL",
-    "DESC_FULL": "Potencia de hasta 1000 W y 22% de pendiente: Motor trasero de 400 W (con pico de 1000 W) que permite aceleración rápida y superar pendientes pronunciadas.\nGran autonomía de hasta 70 km: Batería de alta capacidad optimizada para ofrecer viajes largos sin preocupaciones.\nNeumáticos all-terrain de 12\" y doble suspensión: Ruedas grandes de 12 pulgadas con suspensión delantera y trasera para absorber impactos en terrenos difíciles.\nMáxima seguridad (Frenos de disco y TCS): Freno de disco delantero con E-ABS trasero y sistema de control de tracción (TCS) para evitar deslizamientos en superficies mojadas.\nResistencia IPX5: Estructura robusta de alta resistencia con certificación de protección contra salpicaduras.",
-    "Precio ( USD )": 510,
-    "Imagen_Path": "Contenedores 2ª semana de diciembre._images/Contenedores 2ª semana de diciembre._009.png",
-    "VIENE_LA_CAJA": "D",
-    "video_url": "https://youtu.be/24Irnpv6RMc",
-    "qcy-yf": "yf",
-    "新到货": "NUEVO"
-  },
-  {
-    "MARCA": "XIAOMI",
     "PRODUCTO": "Xiaomi Electric Scooter 6 Max GL",
     "DESC_FULL": "Potencia máxima de 1100 W: Motor trasero de 450 W nominales y pico de 1100 W, ideal para superar pendientes de hasta el 24% con facilidad.\nAutonomía de hasta 70 km: Batería de alta eficiencia optimizada para trayectos largos diarios.\nLlantas tubeless de 12\" y suspensión avanzada: Neumáticos grandes de 12 pulgadas combinados con suspensión delantera de 45 mm y doble amortiguador trasero.\nFrenos de disco y resistencia IPX6: Sistema de frenado de disco seguro y certificación de alta resistencia al agua IPX6.\nPantalla TFT a color de 3\" y Apple Find My: Panel de instrumentos digital a alta luminosidad, intermitentes y compatibilidad con la red Apple Find My.",
     "Precio ( USD )": 610,
-    "Imagen_Path": "Contenedores 2ª semana de diciembre._images/Contenedores 2ª semana de diciembre._010.png",
-    "VIENE_LA_CAJA": 1,
-    "video_url": "",
-    "qcy-yf": "yf",
-    "新到货": "NUEVO"
-  },
-  {
-    "MARCA": "XIAOMI",
-    "PRODUCTO": "Xiaomi Electric Scooter 6 Ultra GL",
-    "DESC_FULL": "Potencia máxima de 1200 W: Motor de 500 W nominales con pico de 1200 W, capaz de superar pendientes pronunciadas de hasta el 25%.\nGran autonomía de hasta 75 km: Batería de alta capacidad (585Wh) optimizada para largos trayectos y sistema de carga rápida.\nLlantas all-terrain de 12\" y doble suspensión: Neumáticos todoterreno grandes con sistema de suspensión de doble brazo oscilante para máxima comodidad en cualquier terreno.\nFrenos de doble disco y resistencia IPX6: Sistema de frenado de doble disco para mayor seguridad y certificación de resistencia al agua IPX6.\nDiseño robusto y pantalla TFT de 3\": Chasis reforzado con capacidad de carga de hasta 140 kg y panel de instrumentos a color.",
-    "Precio ( USD )": 740,
-    "Imagen_Path": "Contenedores 2ª semana de diciembre._images/Contenedores 2ª semana de diciembre._011.png",
+    "Imagen_Path": "Contenedores 2ª semana de diciembre._images/Contenedores 2ª semana de diciembre._009.png",
     "VIENE_LA_CAJA": 1,
     "video_url": "",
     "qcy-yf": "yf",
