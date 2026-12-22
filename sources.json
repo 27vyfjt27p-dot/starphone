@@ -6,6 +6,12 @@
     "file": "products.json"
   },
   {
+    "key": "con pedido abono traer. products",
+    "label": "CON PEDIDO ABONO TRAER. PRODUCTS",
+    "desc": "Con pedido abono traer. products",
+    "file": "Con pedido abono traer. products.json"
+  },
+  {
     "key": "la mercancía llegará a finales de diciembre.",
     "label": "LA MERCANCÍA LLEGARÁ A FINALES DE DICIEMBRE.",
     "desc": "La mercancía llegará a finales de diciembre.",
