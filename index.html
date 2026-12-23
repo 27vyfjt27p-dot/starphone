@@ -212,10 +212,11 @@ html, body {
     padding: 0 !important;
 }
 
-/* 顶部 Logo 居中并放大 */
+/* 页脚 Logo 居中及大小设置 */
 .footer-logo-box img {
-    height: 90px;
-    margin: 0 auto 10px; /* 减小下方间距，让内容整体上移 */
+    height: 60px;
+    width: auto;
+    margin: 0 auto 10px;
     display: block;
     filter: brightness(0) invert(1);
 }
@@ -1208,9 +1209,11 @@ body.dark .product-card > .controls-container {
         <div class="flex items-center cursor-pointer flex-shrink-0" onclick="location.reload()">
             <div role="img" aria-label="Starphone"
                  style="
-                    width: 100px;
-                    height: 40px;
-                    background: linear-gradient(65deg, #14532d 0%, #187b68 35%, #209e98 65%, #32c9c9 100%);
+                    width: 96px;
+                    height: 36px;
+                    background:
+                        linear-gradient(45deg, #12534e 0%, #167d79 30%, #30c5c7 60%, #30c5c7 100%) left center / 23% 100% no-repeat,
+                        linear-gradient(90deg, #154b29 0%, #195b3b 25%, #237d65 50%, #28a69e 75%, #30c5c7 100%) right center / 77% 100% no-repeat;
                     -webkit-mask: url('https://starphone.bo/wp-content/uploads/2026/06/STARPHONE-LOGO-BLANCO-scaled-1.png') center / contain no-repeat;
                     mask: url('https://starphone.bo/wp-content/uploads/2026/06/STARPHONE-LOGO-BLANCO-scaled-1.png') center / contain no-repeat;
                  ">
