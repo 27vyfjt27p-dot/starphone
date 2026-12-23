@@ -1202,13 +1202,20 @@ body.dark .product-card > .controls-container {
         </div>
     </div>
 
-    <header class="glass-header sticky top-0 z-40 p-4 lg:px-10 border-b border-slate-100">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <div class="flex items-center cursor-pointer flex-shrink-0" onclick="location.reload()">
-                <img src="https://starphone.bo/wp-content/uploads/2026/06/STARPHONE-LOGO-BLANCO-scaled-1.png" 
-                     alt="Starphone" 
-                     class="h-8 w-auto object-contain rounded-lg">
+
+<header class="glass-header sticky top-0 z-40 p-4 lg:px-10 border-b border-slate-100">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div class="flex items-center cursor-pointer flex-shrink-0" onclick="location.reload()">
+            <div role="img" aria-label="Starphone"
+                 style="
+                    width: 100px;
+                    height: 40px;
+                    background: linear-gradient(65deg, #14532d 0%, #187b68 35%, #209e98 65%, #32c9c9 100%);
+                    -webkit-mask: url('https://starphone.bo/wp-content/uploads/2026/06/STARPHONE-LOGO-BLANCO-scaled-1.png') center / contain no-repeat;
+                    mask: url('https://starphone.bo/wp-content/uploads/2026/06/STARPHONE-LOGO-BLANCO-scaled-1.png') center / contain no-repeat;
+                 ">
             </div>
+        </div>
 
             <div class="flex-1 min-w-0 flex items-center gap-2">
                 <input type="text" id="search" oninput="handleKeywordInput()" placeholder="Busca..." class="w-full min-w-0 px-4 py-2.5 bg-slate-100 rounded-2xl outline-none text-sm border-none">
