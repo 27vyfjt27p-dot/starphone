@@ -12,6 +12,12 @@
     "file": "Con pedido abono traer. products.json"
   },
   {
+    "key": "contenedores 2ª semana de enero",
+    "label": "CONTENEDORES 2ª SEMANA DE ENERO",
+    "desc": "Contenedores 2ª semana de enero",
+    "file": "Contenedores 2ª semana de enero.json"
+  },
+  {
     "key": "oferta",
     "label": "OFERTA",
     "desc": "OFERTA",
